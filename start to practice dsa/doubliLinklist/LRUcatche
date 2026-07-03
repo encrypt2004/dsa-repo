@@ -1,0 +1,64 @@
+#include<iostream>
+#include<map>
+class Node {
+public:
+    int key, value;
+    Node* prev;
+    Node* next;
+
+    Node(int k, int v) {
+        key = k;
+        value = v;
+        prev = next = nullptr;
+    }
+};
+
+class LRUcactche{
+    using namespace std;
+
+class LRUCache {
+public:
+    int capacity;
+    unordered_map<int, Node*> mpp;
+    Node* head;
+    Node* tail;
+
+      Node* insertAHead(Node* node){
+          Node* next= new Node(node, head);
+    }
+    // mpp<node,value>
+
+    int get(int key)
+    {
+        (mpp.find(key) == mpp.end()) return -1;
+         Node* node=mpp[key];
+         delte node;
+         insertAhead(node);
+         return node->value;
+    }
+    void put(int key , int val)
+    if(mpp.find(key))
+    {
+        node=mpp[key];
+        delete node;
+        insertAhead(node);
+        node->value=value;
+        
+    }else{
+        if(mp.size()==capacity)
+        {
+            Node* lastNode=tail->prev;
+            delete node;
+            mp.delete(key);
+        }
+        Node* node=new Node(key,value);
+        insertAhead(node);
+        mpp[key]=value;
+    }
+}
+using namespace std;
+
+int main()
+{
+    return 0;
+}
